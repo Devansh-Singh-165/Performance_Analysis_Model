@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradePredict AI</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Abstract background shapes for premium look -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <!-- Input Form Section -->
+        <section class="glass-panel input-section">
+            <header>
+                <div class="logo-container">
+                    <div class="logo-icon"></div>
+                    <h1>GradePredict <span>AI</span></h1>
+                </div>
+                <p>Analyze study patterns to forecast academic outcomes with machine learning.</p>
+            </header>
+
+            <form id="prediction-form">
+                <div class="input-group">
+                    <label for="study_hours">Study Hours <span class="unit">(per week)</span></label>
+                    <input type="number" id="study_hours" name="study_hours" min="0" max="60" step="0.5" placeholder="e.g., 15.5" required>
+                    <div class="slider-fill"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="sleep_hours">Sleep Hours <span class="unit">(per night)</span></label>
+                    <input type="number" id="sleep_hours" name="sleep_hours" min="0" max="16" step="0.5" placeholder="e.g., 7.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="attendance">Attendance <span class="unit">(%)</span></label>
+                    <input type="number" id="attendance" name="attendance" min="0" max="100" step="1" placeholder="e.g., 90" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone_usage">Phone Usage <span class="unit">(hours/day)</span></label>
+                    <input type="number" id="phone_usage" name="phone_usage" min="0" max="24" step="0.5" placeholder="e.g., 4" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="assignment">Assignments Completed <span class="unit">(%)</span></label>
+                    <input type="number" id="assignment" name="assignment" min="0" max="100" step="1" placeholder="e.g., 85" required>
+                </div>
+
+                <button type="submit" class="primary-btn" id="submit-btn">
+                    <span class="btn-text">Predict Performance</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="glass-panel results-section">
+            <div id="initial-state" class="state-container active">
+                <div class="empty-state-icon">✨</div>
+                <h2>Awaiting Data</h2>
+                <p>Submit your academic habits in the form to generate a unified performance forecast.</p>
+            </div>
+
+            <div id="loading-state" class="state-container hidden">
+                <div class="analyzing-loader">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <h2>Analyzing Patterns...</h2>
+                <p>Running Random Forest inference models on your data profile.</p>
+            </div>
+
+            <div id="result-state" class="state-container hidden">
+                <div class="prediction-header">
+                    <h3>Predicted Performance</h3>
+                    <div class="grade-badge" id="grade-badge">
+                        <span id="predicted-grade">High</span>
+                    </div>
+                </div>
+                
+                <div class="insights-container">
+                    <h4>Feature Importance Analysis</h4>
+                    <p class="insight-desc">How each metric impacted your prediction based on our ML model.</p>
+                    <div class="graph-wrapper">
+                        <img id="feature-graph" src="" alt="Feature Importance Graphic" class="animated-fade">
+                    </div>
+                </div>
+
+                <div class="insights-container secondary-insight">
+                    <h4>Habit Comparison</h4>
+                    <p class="insight-desc">Your habits plotted against the dataset (Attendance vs Study Hours).</p>
+                    <div class="graph-wrapper">
+                        <img id="scatter-graph" src="" alt="Scatter Plot Graphic" class="animated-fade">
+                    </div>
+                </div>
+                
+                <button id="reset-btn" class="secondary-btn">New Prediction</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

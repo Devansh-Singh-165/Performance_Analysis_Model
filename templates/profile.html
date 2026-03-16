@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | Student Tracker{% endblock %}
+
+{% block extra_css %}
+<style>
+.profile-header {
+    margin-bottom: 30px;
+}
+
+.profile-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+}
+
+.profile-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--accent-primary), #ff9166);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.stat-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255,255,255,0.05);
+    margin: 20px 0;
+}
+
+.profile-stats {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+}
+
+.stat-item h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--accent-secondary);
+}
+
+.stat-item p {
+    margin: 5px 0 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.latest-run-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.latest-run-card h2 {
+    margin-top: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.metric-box {
+    background-color: rgba(14, 18, 26, 0.5);
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-label {
+    color: var(--text-muted);
+}
+
+.metric-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.result-highlight {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: rgba(0, 208, 148, 0.05);
+    border: 1px solid rgba(0, 208, 148, 0.2);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}
+.result-highlight.poor {
+    background-color: rgba(248, 113, 113, 0.05);
+    border-color: rgba(248, 113, 113, 0.2);
+}
+.result-highlight.medium {
+    background-color: rgba(251, 191, 36, 0.05);
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+.result-highlight h3 {
+    margin: 0 0 10px 0;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.result-highlight .big-result {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--success);
+}
+.result-highlight.poor .big-result { color: #f87171; }
+.result-highlight.medium .big-result { color: #fbbf24; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+    <h1>Your Profile</h1>
+</div>
+
+<div class="profile-grid">
+    
+    <!-- Left Column: User Overview -->
+    <div class="profile-card">
+        <div class="avatar-large">{{ user.name[0]|upper }}</div>
+        <div class="profile-name">{{ user.name }}</div>
+        <div class="profile-email">{{ user.email }}</div>
+        
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Member since {{ user.created_at.strftime('%B %Y') }}
+        </p>
+
+        <div class="stat-divider"></div>
+
+        <div class="profile-stats">
+            <div class="stat-item">
+                <h3>{{ total }}</h3>
+                <p>Predictions Run</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Latest Run -->
+    <div class="latest-run-card">
+        <h2>Latest Performance Overview</h2>
+        
+        {% if latest %}
+            <div class="metric-grid">
+                <div class="metric-box">
+                    <span class="metric-label"><i class="fa-solid fa-book-open"></i> Study</span>
+                    <span class="metric-value">{{ latest.study_hours }} Hrs</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label"><i class="fa-solid fa-moon"></i> Sleep</span>
+                    <span class="metric-value">{{ latest.sleep_hours }} Hrs</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label"><i class="fa-solid fa-clipboard-user"></i> Attendance</span>
+                    <span class="metric-value">{{ latest.attendance }}%</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label"><i class="fa-solid fa-graduation-cap"></i> CGPA</span>
+                    <span class="metric-value">{{ latest.cgpa }}</span>
+                </div>
+            </div>
+
+            <div class="result-highlight {% if 'Low' in latest.predicted_result or 'Fail' in latest.predicted_result %}poor{% elif 'Medium' in latest.predicted_result %}medium{% endif %}">
+                <h3>Most Recent Prediction</h3>
+                <div class="big-result">{{ latest.predicted_result.replace('Predicted Performance: ', '') }}</div>
+                <p style="color: var(--text-muted); margin-top: 10px; margin-bottom: 0;">Calculated via {{ 'Random Forest' if latest.model_used == 'random_forest' else 'Decision Tree' }}</p>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                 <a href="{{ url_for('history') }}" style="color: var(--accent-secondary); text-decoration: none; font-weight: 600;">View Full History →</a>
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                <i class="fa-solid fa-microchip" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                <p>You haven't run any ML predictions yet.</p>
+                <a href="{{ url_for('home') }}" style="color: var(--accent-primary); text-decoration: none; font-weight: 600;">Run your first analysis</a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

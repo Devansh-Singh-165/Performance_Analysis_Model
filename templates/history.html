@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}History | Student Tracker{% endblock %}
+
+{% block extra_css %}
+<style>
+.history-header {
+    margin-bottom: 30px;
+}
+
+.history-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.history-header p {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.table-container {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 30px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+th, td {
+    padding: 20px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+.badge-model {
+    background-color: rgba(77, 150, 255, 0.15);
+    color: var(--accent-secondary);
+}
+
+.badge-result {
+    background-color: rgba(0, 208, 148, 0.15);
+    color: var(--success);
+}
+.badge-result.poor {
+    background-color: rgba(248, 113, 113, 0.15);
+    color: #f87171;
+}
+.badge-result.medium {
+    background-color: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+.empty-history i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="history-header">
+    <h1>Performance History</h1>
+    <p>Review your past inputs and ML predictions.</p>
+</div>
+
+<div class="table-container">
+    {% if records %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Study (Hrs)</th>
+                <th>Sleep (Hrs)</th>
+                <th>Attendance</th>
+                <th>Phone (Hrs)</th>
+                <th>CGPA</th>
+                <th>Model Used</th>
+                <th>Prediction</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td style="color: var(--text-muted); font-size: 0.9rem;">
+                    {{ record.timestamp.strftime('%b %d, %Y') }}<br>
+                    <small>{{ record.timestamp.strftime('%I:%M %p') }}</small>
+                </td>
+                <td>{{ record.study_hours }}</td>
+                <td>{{ record.sleep_hours }}</td>
+                <td>{{ record.attendance }}%</td>
+                <td>{{ record.phone_usage }}</td>
+                <td>{{ record.cgpa }}</td>
+                <td>
+                    <span class="badge badge-model">
+                        {{ 'Random Forest' if record.model_used == 'random_forest' else 'Decision Tree' }}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge badge-result {% if 'Low' in record.predicted_result or 'Fail' in record.predicted_result %}poor{% elif 'Medium' in record.predicted_result %}medium{% endif %}">
+                        {{ record.predicted_result }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-history">
+        <i class="fa-solid fa-folder-open"></i>
+        <h2>No History Found</h2>
+        <p>You haven't run any predictions yet. Go to the Dashboard to get started.</p>
+        <a href="{{ url_for('home') }}" class="btn-predict" style="display: inline-block; text-decoration: none; padding: 12px 30px; margin-top: 20px;">Go to Dashboard</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
